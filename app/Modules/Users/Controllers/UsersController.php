@@ -347,7 +347,7 @@ return $this->render('profile', [
         $user = $userModel->findBy('username', $username);
 
         if (!$user) {
-            throw new NotFoundException("Пользователь <i>{$username}</i> не найден.");
+            throw new NotFoundException('Пользователь не найден.');
         }
 
         $user['profile'] = $userModel->getProfile((int)$user['id']);

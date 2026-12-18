@@ -204,11 +204,21 @@ class StoriesController extends BaseController
 
 		$ogImage = get_story_first_image($viewModel->story, 'large');
 
+		// Дата публикации для article:* тегов (yyyy-mm-ddTHH:MM:SS+03:00 для МСК)
+		$publishedAt = $viewModel->story['created_at'] ?? null;
+		$ogPublishedTime = $publishedAt ? date('c', strtotime((string)$publishedAt)) : null;
+
 		$this->setOpenGraph([
 			'type' => 'article',
 			'title' => $viewModel->story['title'],
 			'description' => $viewModel->story['description_text'] ?? '',
-			'image' => $ogImage ?: config('app.url') . '/default-og.jpg',
+			// Канонический URL в обход query-параметров/пагинации из текущего URI
+			'url' => config('app.url') . '/story/' . $storyId,
+			// Соцсети и мессенджеры требуют абсолютный URL изображения для превью
+			'image' => ensure_absolute_url($ogImage ?: config('app.url') . '/default-og.jpg'),
+			// Элементы статьи: дата публикации и ссылка на профиль автора
+			'article:published_time' => $ogPublishedTime,
+			'article:author' => $viewModel->story['author_name'] ? (config('app.url') . '/@' . $viewModel->story['author_name']) : null,
 		]);
 
 		$isFollowing = false;

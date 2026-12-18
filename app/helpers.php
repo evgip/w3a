@@ -1055,6 +1055,36 @@ if (!function_exists('get_image_variant_url')) {
     }
 }
 
+if (!function_exists('ensure_absolute_url')) {
+    /**
+     * Преобразует относительный URL (например /uploads/...) в абсолютный на основе APP_URL.
+     *
+     * Используется для Open Graph мета-тегов (og:image), т.к. соцсети и мессенджеры
+     * требуют абсолютные URL для превью.
+     *
+     * @param string|null $url URL изображения
+     * @return string|null Абсолютный URL или исходное значение, если оно null/пустое
+     */
+    function ensure_absolute_url(?string $url): ?string
+    {
+        if ($url === null || $url === '') {
+            return $url;
+        }
+
+        // Уже абсолютный — возвращаем как есть
+        if (str_starts_with($url, 'http://') || str_starts_with($url, 'https://')) {
+            return $url;
+        }
+
+        // Схема-относительный (//host/...) — добавляем протокол
+        if (str_starts_with($url, '//')) {
+            return 'https:' . $url;
+        }
+
+        return config('app.url') . '/' . ltrim($url, '/');
+    }
+}
+
 if (!function_exists('layout')) {
     /**
      * Хелпер для установки макета страницы.

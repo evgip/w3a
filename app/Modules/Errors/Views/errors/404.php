@@ -8,7 +8,7 @@
 
     <?php if (!empty($message)): ?>  
         <p class="mt-4">
-            <span class="red bold">Детали:</span> <?= $message; ?>
+            <span class="red bold">Детали:</span> <?= e($message) ?>
         </p>
     <?php endif; ?>
 
