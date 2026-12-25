@@ -2,6 +2,8 @@
 
 🇬🇧 English | 🇷🇺 [Русский](README.ru.md)
 
+> **This repository is no longer maintained.** The new version is available here: https://github.com/LibArea/blog
+
 
 **Open-source Medium-style platform for authors and readers**
 
